@@ -8,6 +8,8 @@
 
 `devtools` installe les outils dont vous avez besoin (développement, DevOps, données, cybersécurité, réseau), puis affiche un rapport de ce qui a réussi ou échoué.
 
+<img width="1887" height="652" alt="image" src="https://github.com/user-attachments/assets/316f1d6f-e0cc-4e3e-bf5d-a3037b5c9fdd" />
+
 ## Sommaire
 
 - [À quoi sert devtools](#à-quoi-sert-devtools)
