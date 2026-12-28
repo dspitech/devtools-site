@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>devtools : préparez Ubuntu en une commande</title>
+<meta name="description" content="devtools installe les outils de votre métier sur Ubuntu 22.04 et 24.04 : 129 outils, 7 profils, licence MIT.">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<header><div class="bar wrap">
+  <a class="logo" href="#"><span>&gt;_</span> devtools</a>
+  <nav><a href="#profils">Profils</a><a href="outils.html">Logiciels</a><a href="#installation">Installation</a><a href="#utilisation">Utilisation</a><a href="#faq">FAQ</a><a href="https://github.com/dspitech/devtools">GitHub</a></nav>
+<button id="menu" aria-expanded="false">Menu</button>
+</div></header>
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Votre poste Ubuntu, prêt en une commande</h1>
+      <p>Choisissez votre métier. devtools installe les outils correspondants, puis vous dit ce qui a réussi ou échoué. 129 outils, 7 profils, gratuit sous licence MIT.</p>
+      <div class="actions"><a class="btn" href="#installation">Installer devtools</a><a class="btn ghost" href="https://github.com/dspitech/devtools">Voir sur GitHub</a></div>
+    </div>
+    <div class="term">
+      <div class="term-title">Choisissez un profil pour voir la commande</div>
+      <div id="choices" class="choices"></div>
+      <pre id="out" aria-live="polite"></pre>
+    </div>
+  </div>
+</section>
+
+<div class="stats wrap"><div><b data-count="129">129</b><span>outils installables</span></div><div><b data-count="7">7</b><span>profils métiers</span></div><div><b data-count="3">3</b><span>méthodes d’installation</span></div><div><b data-count="2">2</b><span>versions d’Ubuntu LTS</span></div></div>
+<section class="wrap">
+  <h2>Pourquoi l’utiliser</h2>
+  <dl class="features">
+    <div><dt>Sources officielles</dt><dd>Dépôts Ubuntu et éditeurs, PyPI, releases GitHub.</dd></div>
+    <div><dt>Téléchargements vérifiés</dt><dd>Les binaires GitHub sont contrôlés par leur empreinte SHA-256.</dd></div>
+    <div><dt>Relançable</dt><dd>Les outils déjà présents ne sont pas réinstallés.</dd></div>
+    <div><dt>Tolérant aux pannes</dt><dd>Un échec n’arrête pas les autres installations.</dd></div>
+    <div><dt>Traçable</dt><dd>Rapport texte et JSON, journal détaillé.</dd></div>
+    <div><dt>Simulation</dt><dd><code>--dry-run</code> montre ce qui serait fait, sans rien modifier.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="profils">
+  <h2>Un profil par métier</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Profil</th><th>Nom en ligne de commande</th><th>Outils</th></tr></thead>
+    <tbody id="profiles"></tbody>
+  </table></div>
+  <p><a href="outils.html">Voir la liste des logiciels par catégorie et par profil</a></p>
+</section>
+
+<section class="wrap" id="installation">
+  <h2>Installation</h2>
+  <p>Il vous faut Ubuntu 22.04 ou 24.04, un compte <code>sudo</code>, Internet et au moins 3 Go libres. Le processeur amd64 est recommandé : les binaires GitHub ne fonctionnent pas sur arm64.</p>
+  <div class="tabs" role="group" aria-label="Méthode d’installation">
+    <button aria-pressed="true" data-tab="apt">Dépôt APT (recommandé)</button>
+    <button aria-pressed="false" data-tab="deb">Fichier .deb</button>
+    <button aria-pressed="false" data-tab="src">Code source</button>
+  </div>
+  <div data-panel="apt"><p>Copiez le bloc entier dans un terminal.</p><div class="code" data-title="Dépôt APT"><pre><span class="cmd">sudo apt update</span>
+<span class="cmd">sudo apt install -y curl ca-certificates</span>
+<span class="cmd">sudo mkdir -p /etc/apt/keyrings</span>
+<span class="cmd">curl -fsSL https://dspitech.github.io/devtools/devtools.gpg | sudo tee /etc/apt/keyrings/devtools.gpg &gt;/dev/null</span>
+<span class="cmd">echo "deb [signed-by=/etc/apt/keyrings/devtools.gpg] https://dspitech.github.io/devtools stable main" | sudo tee /etc/apt/sources.list.d/devtools.list</span>
+<span class="cmd">sudo apt update</span>
+<span class="cmd">sudo apt install -y devtools</span></pre></div></div>
+  <div data-panel="deb" hidden><p>Sans ajouter de dépôt : les mises à jour restent manuelles.</p><div class="code" data-title="Fichier .deb"><pre><span class="cmd">wget https://github.com/dspitech/devtools/releases/download/v1.0.0/devtools_1.0.0_all.deb</span>
+<span class="cmd">sudo apt install -y ./devtools_1.0.0_all.deb</span></pre></div></div>
+  <div data-panel="src" hidden><p>Construisez le paquet depuis le code source.</p><div class="code" data-title="Code source"><pre><span class="cmd">sudo apt install -y git make dpkg-dev</span>
+<span class="cmd">git clone https://github.com/dspitech/devtools.git</span>
+<span class="cmd">cd devtools</span>
+<span class="cmd">make deb</span>
+<span class="cmd">sudo apt install -y ./dist/devtools_*_all.deb</span></pre></div></div>
+  <h3>Vérifier</h3>
+  <div class="code" data-title="Vérification"><pre><span class="cmd">devtools version</span>
+<span class="cmd">devtools doctor</span></pre></div>
+  <p>Toutes les lignes de <code>doctor</code> doivent afficher <code>OK</code>.</p>
+</section>
+
+<section class="wrap" id="utilisation">
+  <h2>Première utilisation</h2>
+  <div class="code" data-title="Assistant de configuration"><pre><span class="cmd">devtools setup</span></pre></div>
+  <ol>
+    <li>Choisissez le numéro de votre profil.</li>
+    <li>Relisez la liste des outils et confirmez avec <code>o</code>.</li>
+    <li>Si vous n’avez pas de jeton GitHub, devtools vous propose d’en ajouter un.</li>
+    <li>Saisissez votre mot de passe <code>sudo</code>.</li>
+    <li>Patientez, puis lisez le rapport.</li>
+  </ol>
+  <p>Lancez <code>devtools</code> avec votre compte habituel, sans <code>sudo</code> devant : il demande les droits quand il en a besoin, et vos rapports restent dans votre dossier personnel.</p>
+  <p><strong>Après l’installation, ouvrez un nouveau terminal.</strong></p>
+  <h3>Commandes</h3>
+  <div class="scroll"><table><tbody id="commands"></tbody></table></div>
+  <h3>Jeton GitHub</h3>
+  <p>Sans jeton, GitHub limite à 60 requêtes par heure, ce qui peut bloquer les gros profils. <a href="https://github.com/settings/personal-access-tokens/new">Créez un jeton</a> limité aux dépôts publics, sans permission, puis lancez <code>devtools auth login</code>.</p>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Puis-je relancer avec un autre profil ?</summary><p>Oui. Seuls les outils manquants sont ajoutés.</p></details>
+  <details><summary>Fonctionne-t-il sur Debian ou WSL ?</summary><p>Seul Ubuntu est pris en charge. WSL n’a pas été testé.</p></details>
+  <details><summary>Les versions sont-elles figées ?</summary><p>Non. Vous obtenez celles disponibles au moment de l’installation.</p></details>
+  <details><summary>Puis-je utiliser les outils de sécurité librement ?</summary><p>Uniquement sur des systèmes que vous possédez ou pour lesquels vous avez une autorisation écrite.</p></details>
+  <details><summary>Que protège la vérification SHA-256 ?</summary><p>Elle détecte un téléchargement altéré, pas un projet amont compromis. AWS CLI est téléchargé sans vérification PGP. Essayez d’abord sur une machine de test.</p></details>
+  <details><summary>Comment désinstaller ?</summary><div class="code" data-title="Désinstallation"><pre><span class="cmd">devtools auth logout</span>
+<span class="cmd">sudo apt purge -y devtools</span>
+<span class="cmd">sudo rm -f /etc/apt/sources.list.d/devtools.list /etc/apt/keyrings/devtools.gpg</span>
+<span class="cmd">rm -rf ~/.local/state/devtools ~/.config/devtools</span>
+<span class="cmd">sudo apt update</span></pre></div><p>Les outils installés par devtools restent en place.</p></details>
+</section>
+<section class="wrap"><div class="cta"><h2>Préparez votre prochain poste en quelques commandes</h2><a class="btn" href="#installation">Installer devtools</a></div></section>
+</main>
+<footer><div class="wrap cols">
+  <div><strong>devtools</strong><p>Version 1.0.0, licence MIT, publié par dspitech.</p></div>
+  <div><strong>Produit</strong><a href="#profils">Profils</a><a href="outils.html">Logiciels</a><a href="#installation">Installation</a><a href="#utilisation">Utilisation</a></div>
+  <div><strong>Projet</strong><a href="https://github.com/dspitech/devtools">Code source</a><a href="https://github.com/dspitech/devtools/issues">Signaler un problème</a></div>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
